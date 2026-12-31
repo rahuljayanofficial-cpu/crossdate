@@ -66,7 +66,7 @@ Whoever uses them gives the credit below, says what they changed, and doesn't us
 
 ## Credit
 
-If you use Crossdate's sheets, crossings, fit input or pictures, please credit: Rahul Jayan, Crossdate (2026). They are made from the open data,
+If you use Crossdate, its code or its sheets, crossings, fit input or pictures, please credit: Rahul Jayan, Crossdate (2026), https://github.com/rahuljayanofficial-cpu/crossdate. They are made from the open data,
 so its credit goes with it:
 
 > Vesuvius Challenge - CT Scans of Herculaneum Papyri (Angelotti et al.), CC BY-NC 4.0
