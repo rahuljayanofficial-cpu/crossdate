@@ -1,11 +1,12 @@
 cff-version: 1.2.0
-message: "If you use Crossdate's sheets, crossings, fit input or pictures, please credit: Rahul Jayan, Crossdate (2026)."
+message: "If you use Crossdate, its code or its sheets, crossings, fit input or pictures, please credit: Rahul Jayan, Crossdate (2026), https://github.com/rahuljayanofficial-cpu/crossdate"
 title: "Crossdate: numbers the papyrus sheets of a Herculaneum scroll and carries the numbers into the unrolling"
 type: software
 authors:
   - family-names: "Jayan"
     given-names: "Rahul"
 license: MIT
+repository-code: "https://github.com/rahuljayanofficial-cpu/crossdate"
 preferred-citation:
   type: data
   title: "Crossdate: numbered papyrus sheets of Scroll 1"

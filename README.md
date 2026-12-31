@@ -107,4 +107,4 @@ Code: MIT ([LICENSE](LICENSE)). Sheets, crossings, fit input and pictures: [CC B
 
 > Vesuvius Challenge - CT Scans of Herculaneum Papyri (Angelotti et al.), CC BY-NC 4.0
 
-If you use them, please credit: Rahul Jayan, Crossdate (2026), as in [CITATION.cff](CITATION.cff). Scroll 1 has terms of its own on top of that, on [its page in the data browser](https://scrollprize.org/data_browser/PHercParis4). Every input, its source and what was changed: [docs/DATA.md](docs/DATA.md). Copied MIT code: [NOTICE](NOTICE).
+If you use the code or any of these files, please credit: Rahul Jayan, Crossdate (2026), as in [CITATION.cff](CITATION.cff). Scroll 1 has terms of its own on top of that, on [its page in the data browser](https://scrollprize.org/data_browser/PHercParis4). Every input, its source and what was changed: [docs/DATA.md](docs/DATA.md). Copied MIT code: [NOTICE](NOTICE).
