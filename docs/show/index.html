@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crossdate: Scroll 1 laid flat</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#ece6d8;font:14px/1.4 system-ui,sans-serif;color:#1c1a17}
+#app{display:flex;flex-direction:column;height:100%}
+header{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;background:#fff;border-bottom:1px solid #cfc8b8}
+header b{margin-right:6px;font-size:15px}
+button,select{font:inherit;padding:6px 10px;border:1px solid #9d968a;background:#fff;border-radius:6px;color:inherit}
+button[aria-pressed=true]{background:#1c1a17;color:#fff}
+#map{display:block;width:100%;height:36px;background:#ddd6c6;touch-action:none;cursor:pointer}
+#wrap{position:relative;flex:1;min-height:0}
+#view{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.box{position:absolute;background:rgba(255,255,255,.95);border:1px solid #b9b2a3;border-radius:8px;padding:8px 10px;max-width:min(330px,80vw)}
+#info{right:8px;top:8px;display:none}
+#info table{border-collapse:collapse}
+#info td{padding:1px 6px 1px 0;vertical-align:top}
+#legend{left:8px;top:8px;display:none;font-size:12px;max-width:min(260px,60vw)}
+#legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+footer{padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #cfc8b8;font-size:11px}
+footer a{color:inherit}
+#sect{position:fixed;inset:0;background:#fff;overflow:auto;display:none;padding:8px;z-index:5;touch-action:pan-x pan-y pinch-zoom}
+#sect img{display:block;width:100%;max-width:1500px;margin:8px auto}
+#sect .top{position:sticky;left:0;top:0}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+<b>Scroll 1 laid flat, turn by turn</b>
+<button id="minus" title="zoom out" aria-label="zoom out">&minus;</button>
+<button id="plus" title="zoom in" aria-label="zoom in">+</button>
+<button id="fit">whole strip</button>
+<button id="sure" aria-pressed="false">marks</button>
+<select id="turn" aria-label="go to turn"></select>
+</header>
+<canvas id="map"></canvas>
+<div id="wrap">
+<canvas id="view"></canvas>
+<div class="box" id="legend"></div>
+<div class="box" id="info"></div>
+</div>
+<footer>Drag to move, pinch or scroll to zoom, click a place to read it. One pixel is 77 &micro;m at the finest zoom.
+Data: <span id="credit"></span> (<a href="LICENSE.txt">licence</a>). Surfaces and pictures changed from it by us. No ink is shown.</footer>
+</div>
+<script src="viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+held_lr.2_x2_s4_h held_lr.15_x2_s4_h held_lr.3_x2_s4_h held_lr.05_x2_h held_lr.5_x2_s4_h force=held_lr.2_x2_s4_h at_once=2 hours=8.5 keep=2.5

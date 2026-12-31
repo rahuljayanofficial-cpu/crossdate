@@ -1,0 +1,2 @@
+# Fibres that had a say about one of the whole turns in question (docs/METHOD.md, step 2). They can't judge the answer, so crossdate.judge.fibres leaves
+# them out of the comparison. One name to a line, as in the source.

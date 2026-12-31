@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+private_data/
+*.npz
+*.npy
+*.zarr/
+*.tif
+.env
+.secrets/
+*.egg-info/
+# small side files of our own that the released programs read
+!crossdate/release/**/*.npz

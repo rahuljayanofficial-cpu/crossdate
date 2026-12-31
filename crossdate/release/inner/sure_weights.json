@@ -1,0 +1,78 @@
+{
+ "marks": [
+  "always 1",
+  "log(1 + links), 20 at most",
+  "1 if no link",
+  "root of the share of broken links, averaged 0 times over the linked crossings",
+  "root of the share of broken links, averaged 1 times over the linked crossings",
+  "root of the share of broken links, averaged 3 times over the linked crossings",
+  "root of the share of broken links, averaged 7 times over the linked crossings",
+  "links to the nearest broken one / 13",
+  "1 if none within 12",
+  "log(size of the patch held together by unbroken links, 1000 at most) / log(1000)"
+ ],
+ "floor": 0.571822331689749,
+ "bands": [
+  {
+   "low": -1000000000.0,
+   "high": 11500.0,
+   "weights": [
+    -8.285080658501718,
+    1.3710091648526153,
+    5.2554308354163695,
+    -1.9608089745219774,
+    -3.2436399051988083,
+    9.332144259251237,
+    -16.479545726701474,
+    -0.2882050234328498,
+    1.130068659695268,
+    6.811477133079788
+   ]
+  },
+  {
+   "low": 11500.0,
+   "high": 14754.0,
+   "weights": [
+    -9.260206652216763,
+    0.7251319622088283,
+    5.483815520280885,
+    -1.9778753490894945,
+    -3.1673874803909627,
+    9.517843648670718,
+    -16.18275995228046,
+    0.28699028240999697,
+    1.1475708495924017,
+    9.582716307924215
+   ]
+  },
+  {
+   "low": 14754.0,
+   "high": 1000000000.0,
+   "weights": [
+    -8.700495891066312,
+    1.4232292721791842,
+    5.560516619866466,
+    -1.9077004897746235,
+    -3.272810591124921,
+    9.33038934334403,
+    -16.52788659839582,
+    0.19981955088321646,
+    0.45441559699935363,
+    7.545714549652815
+   ]
+  }
+ ],
+ "common": [
+  -8.668743388905654,
+  1.081418866142205,
+  5.429628297729746,
+  -1.945005507555336,
+  -3.2043226963895757,
+  9.444305702017333,
+  -16.33376228622081,
+  0.042306571479476265,
+  1.0309157670022557,
+  8.06279445219557
+ ],
+ "made_from": "half B of the voting pieces, solution with half A only"
+}

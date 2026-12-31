@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crossdate"
+version = "1.0.0"
+description = "Numbers the papyrus sheets of a Herculaneum scroll and carries the numbers into the unrolling"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["numpy", "scipy", "numba", "tifffile", "matplotlib", "contourpy", "requests", "numcodecs"]
+
+[project.optional-dependencies]
+fit = ["torch", "timm", "einops"]
+test = ["pytest", "zarr"]
+
+[tool.setuptools.packages.find]
+include = ["crossdate*"]
+
+[tool.setuptools.package-data]
+"crossdate.judge" = ["held_back.txt.gz", "voted.txt"]
+"crossdate.unroll" = ["settings.json", "settings_fast.json", "settings_any_scroll.json"]
+"crossdate.number" = ["certainty_weights.json", "mark_weights.json"]
+"crossdate.release" = ["**/*.py", "**/*.json", "**/*.npz", "**/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

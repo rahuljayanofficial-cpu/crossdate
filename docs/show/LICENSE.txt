@@ -1,0 +1,6 @@
+The pictures, tiles and surface data in this folder are licensed CC BY-NC 4.0,
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Made from: Vesuvius Challenge - CT Scans of Herculaneum Papyri (Angelotti et al.), CC BY-NC 4.0.
+Changed: surfaces laid anew through recounted sheet crossings; grey values of the scan read at those surfaces and laid flat.
+No ink detection was run for these pictures and no text is shown.

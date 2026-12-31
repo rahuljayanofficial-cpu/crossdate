@@ -1,0 +1,484 @@
+{
+ "FILES_URL": [
+  "https://github.com/rahuljayanofficial-cpu/crossdate/releases/download/v1.0"
+ ],
+ "CMD_CHECK": [
+  "The command itself made start 2 at all seven heights, without `--fast`: two on a 16 GB NVIDIA T4, about 1 h 45 min each, five on an NVIDIA L4, about 1 h 15 min each. With `--fast` it was run at two heights, about 50 minutes each on the T4: 72.9 at 8,000-9,000 and 66.0 at 15,360-16,360 (measured before: 71.9 and 66.8)."
+ ],
+ "SCORES": [
+  [
+   {
+    "heights": "8,000-9,000",
+    "crossdate_start_1": {
+     "step": 30000,
+     "mean": 71.61,
+     "all_points": 49.78,
+     "kinds": {
+      "arcs": {
+       "lines": 46,
+       "points": 1528,
+       "hold": 1335,
+       "share": 87.37
+      },
+      "fibres": {
+       "lines": 194,
+       "points": 25895,
+       "hold": 12205,
+       "share": 47.13
+      },
+      "marks": {
+       "lines": 32,
+       "points": 361,
+       "hold": 290,
+       "share": 80.33
+      }
+     }
+    },
+    "crossdate_start_2": {
+     "step": 30000,
+     "mean": 72.29,
+     "all_points": 50.42,
+     "kinds": {
+      "arcs": {
+       "lines": 46,
+       "points": 1528,
+       "hold": 1326,
+       "share": 86.78
+      },
+      "fibres": {
+       "lines": 194,
+       "points": 25895,
+       "hold": 12385,
+       "share": 47.83
+      },
+      "marks": {
+       "lines": 32,
+       "points": 361,
+       "hold": 297,
+       "share": 82.27
+      }
+     }
+    },
+    "fibres_alone": {
+     "step": 23000,
+     "mean": 55.86,
+     "all_points": 47.74,
+     "kinds": {
+      "arcs": {
+       "lines": 46,
+       "points": 1528,
+       "hold": 1042,
+       "share": 68.19
+      },
+      "fibres": {
+       "lines": 194,
+       "points": 25895,
+       "hold": 12032,
+       "share": 46.46
+      },
+      "marks": {
+       "lines": 32,
+       "points": 361,
+       "hold": 191,
+       "share": 52.91
+      }
+     }
+    }
+   },
+   {
+    "heights": "12,400-13,400",
+    "crossdate_start_1": {
+     "step": 30000,
+     "mean": 64.0,
+     "all_points": 49.94,
+     "kinds": {
+      "arcs": {
+       "lines": 6,
+       "points": 195,
+       "hold": 123,
+       "share": 63.08
+      },
+      "fibres": {
+       "lines": 291,
+       "points": 34597,
+       "hold": 17207,
+       "share": 49.74
+      },
+      "marks": {
+       "lines": 26,
+       "points": 149,
+       "hold": 118,
+       "share": 79.19
+      }
+     }
+    },
+    "crossdate_start_2": {
+     "step": 30000,
+     "mean": 64.24,
+     "all_points": 49.8,
+     "kinds": {
+      "arcs": {
+       "lines": 6,
+       "points": 195,
+       "hold": 126,
+       "share": 64.62
+      },
+      "fibres": {
+       "lines": 291,
+       "points": 34597,
+       "hold": 17157,
+       "share": 49.59
+      },
+      "marks": {
+       "lines": 26,
+       "points": 149,
+       "hold": 117,
+       "share": 78.52
+      }
+     }
+    },
+    "fibres_alone": {
+     "step": 30000,
+     "mean": 54.89,
+     "all_points": 44.69,
+     "kinds": {
+      "arcs": {
+       "lines": 6,
+       "points": 195,
+       "hold": 106,
+       "share": 54.36
+      },
+      "fibres": {
+       "lines": 291,
+       "points": 34597,
+       "hold": 15410,
+       "share": 44.54
+      },
+      "marks": {
+       "lines": 26,
+       "points": 149,
+       "hold": 98,
+       "share": 65.77
+      }
+     }
+    }
+   },
+   {
+    "heights": "13,400-14,400",
+    "crossdate_start_1": {
+     "step": 30000,
+     "mean": 76.47,
+     "all_points": 48.77,
+     "kinds": {
+      "arcs": {
+       "lines": 8,
+       "points": 273,
+       "hold": 250,
+       "share": 91.58
+      },
+      "fibres": {
+       "lines": 272,
+       "points": 33242,
+       "hold": 16037,
+       "share": 48.24
+      },
+      "marks": {
+       "lines": 19,
+       "points": 144,
+       "hold": 129,
+       "share": 89.58
+      }
+     }
+    },
+    "crossdate_start_2": {
+     "step": 30000,
+     "mean": 77.85,
+     "all_points": 49.41,
+     "kinds": {
+      "arcs": {
+       "lines": 8,
+       "points": 273,
+       "hold": 252,
+       "share": 92.31
+      },
+      "fibres": {
+       "lines": 272,
+       "points": 33242,
+       "hold": 16247,
+       "share": 48.87
+      },
+      "marks": {
+       "lines": 19,
+       "points": 144,
+       "hold": 133,
+       "share": 92.36
+      }
+     }
+    },
+    "fibres_alone": {
+     "step": 30000,
+     "mean": 52.31,
+     "all_points": 44.29,
+     "kinds": {
+      "arcs": {
+       "lines": 8,
+       "points": 273,
+       "hold": 181,
+       "share": 66.3
+      },
+      "fibres": {
+       "lines": 272,
+       "points": 33242,
+       "hold": 14660,
+       "share": 44.1
+      },
+      "marks": {
+       "lines": 19,
+       "points": 144,
+       "hold": 67,
+       "share": 46.53
+      }
+     }
+    }
+   },
+   {
+    "heights": "14,175-15,175",
+    "crossdate_start_1": {
+     "step": 30000,
+     "mean": 69.57,
+     "all_points": 49.85,
+     "kinds": {
+      "fibres": {
+       "lines": 260,
+       "points": 28586,
+       "hold": 14216,
+       "share": 49.73
+      },
+      "marks": {
+       "lines": 15,
+       "points": 85,
+       "hold": 76,
+       "share": 89.41
+      }
+     }
+    },
+    "crossdate_start_2": {
+     "step": 30000,
+     "mean": 70.4,
+     "all_points": 50.33,
+     "kinds": {
+      "fibres": {
+       "lines": 260,
+       "points": 28586,
+       "hold": 14353,
+       "share": 50.21
+      },
+      "marks": {
+       "lines": 15,
+       "points": 85,
+       "hold": 77,
+       "share": 90.59
+      }
+     }
+    },
+    "fibres_alone": {
+     "step": 25000,
+     "mean": 59.0,
+     "all_points": 47.48,
+     "kinds": {
+      "fibres": {
+       "lines": 260,
+       "points": 28586,
+       "hold": 13554,
+       "share": 47.41
+      },
+      "marks": {
+       "lines": 15,
+       "points": 85,
+       "hold": 60,
+       "share": 70.59
+      }
+     }
+    }
+   },
+   {
+    "heights": "15,000-16,000",
+    "crossdate_start_1": {
+     "step": 30000,
+     "mean": 67.29,
+     "all_points": 52.26,
+     "kinds": {
+      "fibres": {
+       "lines": 233,
+       "points": 24528,
+       "hold": 12719,
+       "share": 51.86
+      },
+      "marks": {
+       "lines": 41,
+       "points": 324,
+       "hold": 268,
+       "share": 82.72
+      }
+     }
+    },
+    "crossdate_start_2": {
+     "step": 30000,
+     "mean": 66.64,
+     "all_points": 52.49,
+     "kinds": {
+      "fibres": {
+       "lines": 233,
+       "points": 24528,
+       "hold": 12783,
+       "share": 52.12
+      },
+      "marks": {
+       "lines": 41,
+       "points": 324,
+       "hold": 263,
+       "share": 81.17
+      }
+     }
+    },
+    "fibres_alone": {
+     "step": 30000,
+     "mean": 47.36,
+     "all_points": 50.2,
+     "kinds": {
+      "fibres": {
+       "lines": 233,
+       "points": 24528,
+       "hold": 12332,
+       "share": 50.28
+      },
+      "marks": {
+       "lines": 41,
+       "points": 324,
+       "hold": 144,
+       "share": 44.44
+      }
+     }
+    }
+   },
+   {
+    "heights": "15,360-16,360",
+    "crossdate_start_1": {
+     "step": 30000,
+     "mean": 64.9,
+     "all_points": 53.4,
+     "kinds": {
+      "fibres": {
+       "lines": 213,
+       "points": 23176,
+       "share": 53.2
+      },
+      "marks": {
+       "lines": 35,
+       "points": 230,
+       "share": 76.5
+      }
+     }
+    },
+    "crossdate_start_2": {
+     "step": 30000,
+     "mean": 66.66,
+     "all_points": 53.59,
+     "kinds": {
+      "fibres": {
+       "lines": 213,
+       "points": 23176,
+       "hold": 12359,
+       "share": 53.33
+      },
+      "marks": {
+       "lines": 35,
+       "points": 230,
+       "hold": 184,
+       "share": 80.0
+      }
+     }
+    },
+    "fibres_alone": {
+     "step": 27000,
+     "mean": 49.1,
+     "all_points": 50.34,
+     "kinds": {
+      "fibres": {
+       "lines": 213,
+       "points": 23176,
+       "hold": 11673,
+       "share": 50.37
+      },
+      "marks": {
+       "lines": 35,
+       "points": 230,
+       "hold": 110,
+       "share": 47.83
+      }
+     }
+    }
+   },
+   {
+    "heights": "16,300-17,400",
+    "crossdate_start_1": {
+     "step": 30000,
+     "mean": 66.8,
+     "all_points": 46.49,
+     "kinds": {
+      "fibres": {
+       "lines": 180,
+       "points": 14398,
+       "hold": 6661,
+       "share": 46.26
+      },
+      "marks": {
+       "lines": 5,
+       "points": 79,
+       "hold": 69,
+       "share": 87.34
+      }
+     }
+    },
+    "crossdate_start_2": {
+     "step": 30000,
+     "mean": 67.59,
+     "all_points": 45.55,
+     "kinds": {
+      "fibres": {
+       "lines": 180,
+       "points": 14398,
+       "hold": 6523,
+       "share": 45.3
+      },
+      "marks": {
+       "lines": 5,
+       "points": 79,
+       "hold": 71,
+       "share": 89.87
+      }
+     }
+    },
+    "fibres_alone": {
+     "step": 28000,
+     "mean": 53.33,
+     "all_points": 43.47,
+     "kinds": {
+      "fibres": {
+       "lines": 180,
+       "points": 14398,
+       "hold": 6243,
+       "share": 43.36
+      },
+      "marks": {
+       "lines": 5,
+       "points": 79,
+       "hold": 50,
+       "share": 63.29
+      }
+     }
+    }
+   }
+  ]
+ ]
+}

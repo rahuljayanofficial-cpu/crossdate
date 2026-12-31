@@ -1,0 +1,6 @@
+{
+ "loss_start_patch_dt": 6000,
+ "loss_weight_unattached_pcl_radius": 2,
+ "model_flow_voxel_resolution": 16,
+ "optimizer_num_training_steps": 10000
+}

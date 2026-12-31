@@ -1,0 +1,87 @@
+Crossdate
+Copyright (c) 2026 the Crossdate authors
+The code in this repository is under the MIT License (see LICENSE).
+
+Pictures in docs/pictures/ and data in a release are not under the MIT License. They are made from the
+open data of the Vesuvius Challenge and are under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/):
+
+    Vesuvius Challenge - CT Scans of Herculaneum Papyri (Angelotti et al.), CC BY-NC 4.0
+
+What is read, from where, by whom it was made and what was changed: docs/DATA.md.
+
+Scroll 1 (PHercParis4) has terms of its own on top of CC BY-NC 4.0. They stand on https://scrollprize.org/data_browser/PHercParis4
+(read on 24 December 2026). Its data may be studied and tested, but until 25 June 2027 scholarly publication that rests on them, or on
+anything derived from them, needs permission: from the Vesuvius Challenge, from the institution that keeps the scroll, or from the
+research teams chosen for it. This means claims, transcriptions, translations, editions, interpretations and formal analyses. The page
+has the exact wording, also on how the period ends. This repository holds no text of the scroll, no reading of it and no interpretation.
+
+
+1. villa
+--------
+
+https://github.com/ScrollPrize/villa
+
+- crossdate/fit/model.py computes the map of villa's spiral fit (spiral-fitting, commit ecd2c46e) by the same formulas, written anew.
+- crossdate/export writes surfaces in the layout of villa's spiral fit.
+- crossdate/unroll runs villa's fit_spiral.py unchanged with hooks of its own; crossdate/unroll/settings.json holds the settings of the
+  published unrolling's run with a few fields changed.
+- The method of the spiral fit: Paul Henderson, Virtually Unrolling the Herculaneum Papyri by Diffeomorphic Spiral Fitting,
+  arXiv:2512.04927.
+- crossdate/recount/network.py fetches the network code of the winding surface model v3 while it runs, at commit
+  4aedfb25892acd8f2b662b6e6d50cc845df5335c. None of these files is part of this repository.
+
+villa is under the MIT License:
+
+    MIT License
+
+    Copyright (c) 2024 Vesuvius Challenge
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+
+2. Parts of that network code with other licences
+-------------------------------------------------
+
+Four of the files that crossdate/recount/network.py fetches come from other projects. villa names them in
+dinovol/THIRD_PARTY_NOTICES.md and keeps the licence texts in dinovol/LICENSES/. They are fetched from villa and used
+under these licences; they are not part of this repository.
+
+- dinovol_2/model/backbone.py: derived from DINOv2 (https://github.com/facebookresearch/dinov2),
+  Copyright (c) Meta Platforms, Inc. and affiliates, Apache License 2.0
+- dinovol_2/model/dinov2_eva.py and dinovol_2/model/patch_encode_decode.py: adapted from dynamic-network-architectures
+  (https://github.com/MIC-DKFZ/dynamic-network-architectures), Copyright 2022 Division of Medical Image Computing,
+  German Cancer Research Center (DKFZ), Heidelberg, Germany, Apache License 2.0
+- dinovol_2/model/rope.py: derived from DINOv3 (https://github.com/facebookresearch/dinov3),
+  Copyright (c) Meta Platforms, Inc. and affiliates, DINOv3 License Agreement
+
+Acknowledgement: the counts of the winding surface model v3 were made with the use of DINO Materials (DINOv3, Meta).
+
+
+3. Packages
+-----------
+
+Installed from their own sources, not part of this repository:
+
+    numpy          BSD-3-Clause and others       scipy         BSD-3-Clause
+    tifffile       BSD-3-Clause                  matplotlib    Matplotlib License (based on the PSF License)
+    contourpy      BSD-3-Clause                  numcodecs     MIT
+    numba          BSD-2-Clause                  zarr          MIT
+    requests       Apache-2.0                    torch         BSD-3-Clause and others
+    timm           Apache-2.0                    einops        MIT
+    pytest         MIT                           setuptools    MIT
