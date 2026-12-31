@@ -49,7 +49,9 @@ python -m crossdate.unroll --ready fit_input_15360-16360.npz --fast \
 `--steps 100` makes a try of a few minutes: it shows that everything is in place, not a result. Leave out `--fast` for the course of the README's table.
 
 **What comes out:** the unrolled surfaces in `out/fit/*/meshes/fitted/`, one tifxyz folder per winding (`w010` to `w179`), beside
-`checkpoint_fitted.ckpt` and villa's own `satisfaction_metrics_fitted.json`. `--prepare-only` stops after the input.
+`checkpoint_fitted.ckpt` and villa's own `satisfaction_metrics_fitted.json`. The windings have the fit's own numbers: Crossdate's turn plus the `constant`
+that the command prints at its start, 22 at these heights. Crossdate's sheets end at turn 146; outside of it the fit has only the automatic fibres.
+`--prepare-only` stops after the input.
 
 **How long it takes:** The command itself made start 2 at all seven heights, without `--fast`: two on a 16 GB NVIDIA T4, about 1 h 45 min each, five on an NVIDIA L4, about 1 h 15 min each. With `--fast` it was run at two heights, about 50 minutes each on the T4: 72.9 at 8,000-9,000 and 66.0 at 15,360-16,360 (measured before: 71.9 and 66.8).
 

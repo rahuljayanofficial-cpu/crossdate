@@ -13,7 +13,7 @@ crossings out  only the crossings at those heights left out: more pieces
 seen before    z 12,100-13,200, which had been looked at
 
 The second file has turns 15 to 57 by height, as `crossdate.release.run inner-solve` prints and writes them (read_A.json): how many of the same tests
-are answered and how many of these are right. `sheets` says whether the released inner sheets have that height.
+are answered and how many of these are right; printed is how many are wrong. `sheets` says whether the released inner sheets have that height.
 """
 import csv
 import sys
@@ -55,10 +55,11 @@ def main(argv=None):
     for (reading, heights, turns, certainty), (answered, wrong, low, high, pieces, tests) in read(argv[0]).items():
         print(f"{reading:15}{heights:14}{turns:8}{certainty:11}{answered:8.1f}%{wrong:7.1f}%   {low:4.1f} to {high:4.1f}{pieces:10}{tests:8,}")
     if len(argv) == 2:
-        print(f"\nturns 15 to 57 {'answered':>10}{'right':>8}   5 to 95 %      pieces   tests   sheets")
+        print(f"\nturns 15 to 57 {'answered':>10}{'wrong':>8}   5 to 95 %      pieces   tests   sheets")
         with open(argv[1], newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
-                print(f"{r['heights']:15}{one(r['answered']):>9}%{one(r['right']):>7}%   {one(r['low']):>4} to {one(r['high']):>4}{r['pieces']:>10}{int(r['tests']):8,}   {r['sheets']}")
+                wrong, low, high = (100 - one(r[k]) for k in ("right", "high", "low"))
+                print(f"{r['heights']:15}{one(r['answered']):>9}%{wrong:>7}%   {low:>4} to {high:>4}{r['pieces']:>10}{int(r['tests']):8,}   {r['sheets']}")
     return 0
 
 

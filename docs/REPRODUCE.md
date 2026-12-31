@@ -31,17 +31,17 @@ pytest tests/test_unroll.py tests/test_unroll_ready.py   # the inputs and settin
 
 ## The main table by kind of point
 
-The score at a height is the mean over the kinds of points there. Start 1 of Crossdate / fibres alone at the step used in the main table, in %:
+The score at a height is the mean over the kinds of points there. Start 2 of Crossdate / fibres alone at the step used in the main table, in %:
 
 | Height | Arcs | Hand-traced fibres | Marks | Lines (points): arcs, fibres, marks | All points together |
 |---|---|---|---|---|---|
-| 8,000-9,000 | 87.4 / 68.2 (+19.2) | 47.1 / 46.5 (+0.7) | 80.3 / 52.9 (+27.4) | 46 (1,528), 194 (25,895), 32 (361) | 49.8 / 47.7 |
-| 12,400-13,400 | 63.1 / 54.4 (+8.7) | 49.7 / 44.5 (+5.2) | 79.2 / 65.8 (+13.4) | 6 (195), 291 (34,597), 26 (149) | 49.9 / 44.7 |
-| 13,400-14,400 | 91.6 / 66.3 (+25.3) | 48.2 / 44.1 (+4.1) | 89.6 / 46.5 (+43.1) | 8 (273), 272 (33,242), 19 (144) | 48.8 / 44.3 |
-| 14,175-15,175 | | 49.7 / 47.4 (+2.3) | 89.4 / 70.6 (+18.8) | 260 (28,586), 15 (85) | 49.8 / 47.5 |
-| 15,000-16,000 | | 51.9 / 50.3 (+1.6) | 82.7 / 44.4 (+38.3) | 233 (24,528), 41 (324) | 52.3 / 50.2 |
-| 15,360-16,360 | | 53.2 / 50.4 (+2.8) | 76.5 / 47.8 (+28.7) | 213 (23,176), 35 (230) | 53.4 / 50.3 |
-| 16,300-17,400 | | 46.3 / 43.4 (+2.9) | 87.3 / 63.3 (+24.1) | 180 (14,398), 5 (79) | 46.5 / 43.5 |
+| 8,000-9,000 | 86.8 / 68.2 (+18.6) | 47.8 / 46.5 (+1.4) | 82.3 / 52.9 (+29.4) | 46 (1,528), 194 (25,895), 32 (361) | 50.4 / 47.7 |
+| 12,400-13,400 | 64.6 / 54.4 (+10.3) | 49.6 / 44.5 (+5.0) | 78.5 / 65.8 (+12.8) | 6 (195), 291 (34,597), 26 (149) | 49.8 / 44.7 |
+| 13,400-14,400 | 92.3 / 66.3 (+26.0) | 48.9 / 44.1 (+4.8) | 92.4 / 46.5 (+45.8) | 8 (273), 272 (33,242), 19 (144) | 49.4 / 44.3 |
+| 14,175-15,175 | | 50.2 / 47.4 (+2.8) | 90.6 / 70.6 (+20.0) | 260 (28,586), 15 (85) | 50.3 / 47.5 |
+| 15,000-16,000 | | 52.1 / 50.3 (+1.8) | 81.2 / 44.4 (+36.7) | 233 (24,528), 41 (324) | 52.5 / 50.2 |
+| 15,360-16,360 | | 53.3 / 50.4 (+3.0) | 80.0 / 47.8 (+32.2) | 213 (23,176), 35 (230) | 53.6 / 50.3 |
+| 16,300-17,400 | | 45.3 / 43.4 (+1.9) | 89.9 / 63.3 (+26.6) | 180 (14,398), 5 (79) | 45.5 / 43.5 |
 
 **How it is read:** arcs are the collections of the dataset's `same_windings.json`, marks those of `relative_windings.json`, traced fibres the files of
 `eval_fibers/`. Each line is cut to its longest run inside the heights and set at points 16 voxels apart (villa's `longest_run_in_z_window` and
@@ -59,8 +59,8 @@ python -m crossdate.score --counts docs/scores.csv
 ```
 
 It prints both starts of Crossdate, the fibres alone in villa's settings and in Crossdate's, the control, the 38 mm fit and both starts of the fast
-course. Of start 1 at 15,360-16,360 only the shares were kept, so its lead (+15.8, 11.6 to 19.6) can't be computed again; that of start 2 is
-+17.6 (13.5 to 21.9). The 38 mm fit against the fits of single heights:
+course. Of start 1 at 15,360-16,360 only the shares were kept, so its lead there (+15.8, 11.6 to 19.6) can't be computed
+again. The 38 mm fit against the fits of single heights:
 
 | Height | 38 mm in one fit | Single fit, starts 1 and 2 |
 |---|---|---|
@@ -75,8 +75,8 @@ course. Of start 1 at 15,360-16,360 only the shares were kept, so its lead (+15.
 
 30,000 steps; two random starts for Crossdate, one for the fibres alone. At 15,000-16,000 the fibres had two starts, and the better one is shown. Their
 figure is the one at the step where they score highest; at 12,400-13,400 only step 30,000 was read. That step was picked on the same points, which favours
-the fibres. Leads, 90% ranges (from drawing whole lines or pieces again) and the second judge belong to start 1 of Crossdate; at 15,360-16,360 the lead
-is that of start 2, because only the shares of start 1 were kept.
+the fibres. The leads and their 90% ranges (from drawing whole lines again) belong to start 2 of Crossdate, which the command makes. The second judge
+was read on start 1.
 
 Both sides read the same scan, normals, rays and fibres. They run in different settings: the fibres alone in villa's defaults, Crossdate in
 [its own](../crossdate/unroll/settings.json). In Crossdate's settings the fibres alone reach 43.1 at 13,400-14,400, against 52.3 in villa's, so the table
@@ -113,9 +113,9 @@ the last 5,000 steps was off):
 |---|---|---|---|---|---|
 | Automatic fibres alone | villa's defaults (main table) | 66.3 | 44.1 | 46.5 | 52.3 |
 | Automatic fibres alone | Crossdate's | 44.0 | 43.8 | 41.7 | 43.1 |
-| Crossdate, start 1 | Crossdate's | 91.6 | 48.2 | 89.6 | 76.5 |
+| Crossdate, start 2 | Crossdate's | 92.3 | 48.9 | 92.4 | 77.8 |
 
-In the same settings the numbered sheets are worth +33.3 (27.0 to 39.0). The main table uses the fibres' better run, +24.2.
+In the same settings the numbered sheets are worth +34.7 (28.5 to 40.5). The main table uses the fibres' better run, +25.5.
 
 ### The fast course
 
@@ -325,7 +325,7 @@ decided by all heights together. The counting programs and the inner solve were 
 `python -m crossdate.release.sheet_tests docs/sheet_tests.csv docs/sheet_tests_inner.csv` recomputes them from the kept counts of every piece, without a
 download. A test is a pair of crossings 1 to 3 cm apart on a hand-checked piece of the judging half; the count read is the one that the other half ties.
 The README's figures: sure 3.1% (turns 100 up); likely 4.2% (turns 100 up, certainty 80), 8.2% (turns 100 up at z 12,100-13,200) and 10.0% (turns 80 to 99
-from z 13,200 up, 4.4 to 17.0, on 44 pieces). The uncertain ones, by place:
+from z 13,200 up, 4.4 to 17.0, on 44 pieces); inner 0.6 to 5.4% (turns 15 to 57, by height). The uncertain ones, by place:
 
 | Uncertain sheets | cm2 | Wrong at certainty 80 or more | Of these, wrong where the stricter mark holds |
 |---|---|---|---|

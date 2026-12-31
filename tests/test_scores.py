@@ -34,18 +34,19 @@ def test_the_pages_print_the_scores(at):
     cells = row("README.md", at["heights"])
     first, second = cells[1].split(", ")
     near(first, one["mean"]), near(second, two["mean"]), near(cells[2], alone["mean"])
-    lead = (two if cells[3].endswith(", start 2") else one)["mean"] - alone["mean"]
-    assert abs(float(re.match(r"[+-][\d.]+", cells[3]).group()) - lead) <= 0.0601
+    assert abs(float(re.match(r"[+-][\d.]+", cells[3]).group()) - (two["mean"] - alone["mean"])) <= 0.0601          # the leads are those of start 2
     page = (REPO / "docs/REPRODUCE.md").read_text(encoding="utf-8")
-    cells = row("docs/REPRODUCE.md", at["heights"], page.index("## The main table by kind of point"))
+    start = page.index("## The main table by kind of point")
+    assert "Start 2 of Crossdate / fibres alone" in page[start:page.index("| Height |", start)]
+    cells = row("docs/REPRODUCE.md", at["heights"], start)
     for cell, kind in zip(cells[1:4], ("arcs", "fibres", "marks")):
-        assert bool(cell) == (kind in one["kinds"])
+        assert bool(cell) == (kind in two["kinds"])
         if cell:
             a, b = re.match(r"([\d.]+) / ([\d.]+)", cell).groups()
-            near(a, one["kinds"][kind]["share"]), near(b, alone["kinds"][kind]["share"])
-    assert re.findall(r"(\d+) \(([\d,]+)\)", cells[4]) == [(str(v["lines"]), f"{v['points']:,}") for v in one["kinds"].values()]
+            near(a, two["kinds"][kind]["share"]), near(b, alone["kinds"][kind]["share"])
+    assert re.findall(r"(\d+) \(([\d,]+)\)", cells[4]) == [(str(v["lines"]), f"{v['points']:,}") for v in two["kinds"].values()]
     a, b = cells[5].split(" / ")
-    near(a, one["all_points"]), near(b, alone["all_points"])
+    near(a, two["all_points"]), near(b, alone["all_points"])
 
 
 @pytest.mark.parametrize("at", SCORES, ids=[s["heights"] for s in SCORES])
@@ -72,16 +73,16 @@ def test_the_kept_counts_give_the_table_and_its_ranges(at):
             assert {k: (v["lines"], v["points"], v["hold"]) for k, v in at[side]["kinds"].items()} == {k: fits[name][k][:3] for k in at[side]["kinds"]}
         else:
             assert (name, at["heights"]) == ("start_1", "15,360-16,360")            # only its shares were kept
-    kept, words = ("start_1", "") if "start_1" in fits else ("start_2", ", start 2")          # the lead that the kept counts give again
-    assert row("README.md", at["heights"])[3] == "{:+.1f} ({:.1f} to {:.1f})".format(*fits[kept]["gain"]["mean"]) + words
+    assert "| Lead of start 2 (range) |" in (REPO / "README.md").read_text(encoding="utf-8")
+    assert row("README.md", at["heights"])[3] == "{:+.1f} ({:.1f} to {:.1f})".format(*fits["start_2"]["gain"]["mean"])
 
 
 def test_control_long_and_fast_as_the_pages_print_them():
     page = (REPO / "README.md").read_text(encoding="utf-8")
-    for heights, where in (("13400-14400", "at 13,400-14,400"), ("8000-9000", "at 8,000-9,000")):
-        r, alone = COUNTS[heights]["control"], COUNTS[heights]["fibres_alone"]
-        assert "{:.1f} against {:.1f} {} ({:+.1f}, {:.1f} to {:.1f})".format(r["mean"][0], alone["mean"][0], where, *r["gain"]["mean"]) in page
-        assert "{:.1f} against {:.1f}".format(r["all"][2], alone["all"][2]) in page          # its weaker side stands beside it
+    control = [(COUNTS[h]["control"], COUNTS[h]["fibres_alone"]) for h in ("8000-9000", "13400-14400")]
+    said = "by {:.1f} points at 8,000-9,000 and by {:.1f} at 13,400-14,400, where the recipe was chosen:** ".format(*(r["gain"]["mean"][0] for r, _ in control))
+    assert said + " and ".join("{:.1f} against {:.1f} ({:+.1f}, {:.1f} to {:.1f})".format(r["mean"][0], alone["mean"][0], *r["gain"]["mean"]) for r, alone in control) + "." in page
+    assert "it doesn't lead:** " + " and ".join("{:.1f} against {:.1f}".format(r["all"][2], alone["all"][2]) for r, alone in control) + "." in page          # its weaker side
     long = {h: r["long"]["mean"][0] for h, r in COUNTS.items() if "long" in r}
     assert len(long) == 5 and f"reaches {sum(long.values()) / 5:.1f} in the mean of the five heights" in page
     alone = [[float(v) for v in row("README.md", in_words(h))[1].split(", ")] for h in long]          # five fits of their own, as the main table prints them
@@ -90,6 +91,10 @@ def test_control_long_and_fast_as_the_pages_print_them():
     assert max(v[0] - round(long[h], 1) for h, v in zip(long, alone)) == pytest.approx(1.5)
     more = (REPO / "docs/REPRODUCE.md").read_text(encoding="utf-8")
     assert f"| **{sum(long.values()) / 5:.1f}** | **{one:.1f}, {two:.1f}** |" in more
+    kind, total, fits = score.counts(REPO / "docs/scores.csv")["13400-14400"]          # both sides in Crossdate's settings
+    same = score.table(kind, total, fits["start_2"], fits["fibres_same_settings"])[0]
+    assert "are worth {:+.1f} ({:.1f} to {:.1f}). The main table uses the fibres' better run, {:+.1f}.".format(*same["gain"]["mean"], COUNTS["13400-14400"]["start_2"]["gain"]["mean"][0]) in more
+    assert "| Crossdate, start 2 | Crossdate's | {:.1f} | {:.1f} | {:.1f} | {:.1f} |".format(*(same[k][3] for k in ("arcs", "fibres", "marks")), same["mean"][0]) in more
     fast = [(h, r["fast_1"]["mean"][0], r["fast_2"]["mean"][0]) for h, r in COUNTS.items() if "fast_1" in r]
     usual = []
     for h, one, two in fast:
@@ -106,12 +111,18 @@ def test_the_top_of_the_page_says_what_the_table_says():
     page = (REPO / "README.md").read_text(encoding="utf-8")
     top = page[:page.index("## The result")]
     rest = [at for at in SCORES if at["heights"] not in CHOICE]
-    lead = [at[side]["mean"] - at[SIDES[2]]["mean"] for at in rest for side in SIDES[:2]]          # of both starts
-    assert len(rest) == 5 and f"scores {min(lead):.0f} to {max(lead):.0f} points higher" in top and "at the five heights that had no part in choosing the recipe" in top
-    assert "was chosen at {}, with a look at the second judge at {}. The other five heights had no part in it.".format(*CHOICE) in page
-    gain = lambda kind: [at[SIDES[0]]["kinds"][kind]["share"] - at[SIDES[2]]["kinds"][kind]["share"] for at in rest if kind in at[SIDES[0]]["kinds"]]
+    lead = [at[SIDES[1]]["mean"] - at[SIDES[2]]["mean"] for at in rest]          # of start 2, as in the table
+    assert len(rest) == 5 and f"scores {min(lead):.0f} to {max(lead):.0f} points higher" in top
+    assert "in the mean over the kinds of hidden points, at the five heights that had no part in choosing the recipe" in top
+    ends = lambda heights: [int(z.replace(",", "")) for z in heights.split("-")]
+    low, high = ends(CHOICE[0])
+    shared = [(at["heights"], min(b, high) - max(a, low)) for at in rest for a, b in [ends(at["heights"])] if min(b, high) > max(a, low)]          # slices in common with the height of the choice
+    assert len(shared) == 1 and "was chosen at {}, with a look at the second judge at {}. The other five heights had no part in it; one of them, {}, shares {} slices with".format(*CHOICE, *shared[0]) in page
+    gain = lambda kind: [at[SIDES[1]]["kinds"][kind]["share"] - at[SIDES[2]]["kinds"][kind]["share"] for at in rest if kind in at[SIDES[1]]["kinds"]]
     span = lambda v: f"{min(v):.0f} to {max(v):.0f}"
-    assert "At the five heights the marks" in top and f"gain {span(gain('marks'))} points, the arcs {span(gain('arcs'))}, single fibres {span(gain('fibres'))}." in top
-    assert f"over all points together the lead is {span([at[SIDES[0]]['all_points'] - at[SIDES[2]]['all_points'] for at in rest])}." in top
-    control = [COUNTS[h]["control"]["gain"]["mean"][0] for h in ("13400-14400", "8000-9000")]
-    assert "still leads, at two heights by {:.1f} and {:.1f} points in the mean over the kinds; over all points together it does not".format(*control) in top
+    assert len(gain("arcs")) == 2 and "At the five heights the marks" in top
+    assert f"gain {span(gain('marks'))} points, the arcs, at the two heights that have them, {span(gain('arcs'))}, single fibres {span(gain('fibres'))}." in top
+    assert f"over all points together the lead is {span([at[SIDES[1]]['all_points'] - at[SIDES[2]]['all_points'] for at in rest])}." in top
+    control = [COUNTS[h]["control"]["gain"]["mean"][0] for h in ("8000-9000", "13400-14400")]
+    said = "still leads in the mean over the kinds, by {:.1f} points at 8,000-9,000 and by {:.1f} at 13,400-14,400, where the recipe was chosen; over all points together it does not"
+    assert said.format(*control) in top

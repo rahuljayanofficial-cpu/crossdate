@@ -75,7 +75,7 @@ def test_the_page_prints_the_kept_tests_of_the_sheets():
     got = sheet_tests.read(ROOT / "docs/sheet_tests.csv")
     page = (ROOT / "README.md").read_text(encoding="utf-8")
     _, wrong, low, high, pieces, _ = got["pieces out", "all others", "100 up", "mark"]
-    assert f"{wrong:.1f}% ({low:.1f} to {high:.1f})" in page and f"is wrong in {wrong:.1f}% of the tests" in page and pieces == 102
+    assert f"| {wrong:.1f}% ({low:.1f} to {high:.1f}) |" in page and pieces == 102
     likely = [got["pieces out", "all others", "100 up", "80"][1], got["seen before", "12100-13200", "100 up", "mark"][1], got["crossings out", "from 13200", "80-99", "mark"][1]]
     assert f"| {min(likely):.1f} to {max(likely):.1f}% |" in page
     low = [got["pieces out", "below 12100", t, c][1] for t in ("58-79", "80-99") for c in ("mark", "80")]
@@ -89,4 +89,4 @@ def test_the_page_prints_the_kept_tests_of_the_sheets():
     assert f"{both('12100-13200', '80')} |" in more and f"{both('from 13200', '80')} |" in more and f"{few:.1f}% on 15 pieces" in more
     with open(ROOT / "docs/sheet_tests_inner.csv", newline="", encoding="utf-8") as f:
         right = [sheet_tests.one(r["right"]) for r in csv.DictReader(f) if r["sheets"] == "yes"]
-    assert f"{min(right)} to {max(right)}% of the steps right" in page
+    assert f"| {100 - max(right)} to {100 - min(right)}%, depending on the height |" in page and f"inner {100 - max(right)} to {100 - min(right)}% (turns 15 to 57, by height)" in more
