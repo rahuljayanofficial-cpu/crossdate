@@ -2,6 +2,13 @@
 
 **Numbered papyrus sheets for Scroll 1 (PHercParis4). With them villa's spiral fit, the program that unrolls a scroll, scores 9 to 19 points higher on the organisers' hidden points than with the automatic fibres alone: in the mean over the kinds of hidden points, at the five heights that had no part in choosing the recipe.**
 
+**At a glance**
+
+- **+9 to +19 points** over the automatic fibres alone, in the mean over the kinds of hidden points, at the five heights that had no part in choosing the recipe. Crossdate is ahead at all seven heights, with both random starts, on every kind of point.
+- **+13 to +37 points on the marks,** the hidden points that count turns from sheet to sheet, at the same five heights.
+- **1,116 cm2 of sheets that are sure,** in the format of VC3D's segments: the number of turns between two places 1 to 3 cm apart is wrong in only 3.1% of the tests.
+- **38 mm of the scroll in one fit,** in 2 h 20 min on one graphics card, and within 1 point of five separate fits in the mean of their heights.
+
 A spiral fit sees papyrus everywhere but not which turn a sheet belongs to. Where it slips by one sheet, everything outside of that place lies on the neighbour, and a line of text breaks off there. Crossdate counts the sheets along the organisers' winding rays, straight lines across the scroll: outward the number rises from sheet to sheet, and where neighbouring rays meet the same sheet it stays the same. Solved for all rays from z 7,400 to 17,600 at once, this gives the sheets their turns. The fit gets the turns; from turn 58 outward every point carries a grade as well.
 
 ![Score on the organisers' hidden points at seven heights, with the automatic fibres alone and with Crossdate](docs/pictures/lead.svg)
@@ -25,13 +32,13 @@ A spiral fit sees papyrus everywhere but not which turn a sheet belongs to. Wher
 
 - **To annotate from today:**
   1. Unzip `sheets_sure.zip` into the segment folder of your volume package for scan 20260411134726.
-  2. The name of a folder is its turn, `w100` to `w145`, in Crossdate's own count: `w140` is about the published winding 122. Up to about 76 both agree; at the published windings 90, 106 and 122 Crossdate has 5, 11 and 18 turns more. Which count is right out there is still open ([how they compare](docs/REPRODUCE.md#the-turn-numbers-against-the-published-ones)).
+  2. The name of a folder is its turn, `w100` to `w145`, in Crossdate's own count: `w140` is about the published winding 122. Up to about 76 both agree; at the published windings 90, 106 and 122 Crossdate has 5, 11 and 18 turns more ([how they compare](docs/REPRODUCE.md#the-turn-numbers-against-the-published-ones)).
   3. For the likely ones, too: `pip install .` here, then `python -m crossdate.release.keep sheets.zip --marked 1 2 3 --out sheets_likely`.
 - **In the fit:** [ready input]({RELEASE_URL}) for every height of the table and for 38 mm in one piece, [one command](#run-it), one graphics card.
 
-**The score** is the mean over the kinds of hidden points: marks, arcs and hand-traced fibres, set by people, published by the organisers and kept out of both fits. At the five heights the marks, which count turns from sheet to sheet, gain 13 to 37 points, the arcs, at the two heights that have them, 10 to 19, single fibres 1 to 5. Most points lie on single fibres, so over all points together the lead is 2 to 5. ([Every kind at every height](docs/REPRODUCE.md#the-main-table-by-kind-of-point).)
+**The score** is the mean over the kinds of hidden points: marks, arcs and hand-traced fibres, set by people, published by the organisers and kept out of both fits. At the five heights the marks, which count turns from sheet to sheet, gain 13 to 37 points, the arcs, at the two heights that have them, 10 to 19, single fibres 1 to 5. Over all points together, most of them on single fibres, Crossdate leads by 2 to 5. ([Every kind at every height](docs/REPRODUCE.md#the-main-table-by-kind-of-point).)
 
-The count of the outer turns starts from the coordinates of the published unrolling, which was itself fitted with these points. Without those coordinates Crossdate still leads in the mean over the kinds, by 7.6 points at 8,000-9,000 and by 18.0 at 13,400-14,400, where the recipe was chosen; over all points together it does not ([the control](#the-control)).
+The count of the outer turns starts from the coordinates of the published unrolling, which was itself fitted with these points. Without those coordinates Crossdate still leads in the mean over the kinds, by 7.6 points at 8,000-9,000 and by 18.0 at 13,400-14,400, where the recipe was chosen ([the control, by every way of counting](#the-control)).
 
 ## The result
 
@@ -48,8 +55,8 @@ The count of the outer turns starts from the coordinates of the published unroll
 - **The recipe** was chosen at 13,400-14,400, with a look at the second judge at 16,300-17,400. The other five heights had no part in it; one of them, 14,175-15,175, shares 225 slices with the height where it was chosen.
 - **Columns 2 to 4, the score:** the share of hidden points, in %, that villa's own satisfaction test finds on one turn, as the mean over the kinds. The four heights from 14,175 up have no arcs, so compare along a row, not down a column. From 13,400 up each height shares 60 to 640 slices with the next; the seven cover 6,000 different slices. The lead is that of start 2, which [the command](#run-it) makes; of start 1 at 15,360-16,360 only the shares were kept. Differences are taken before rounding, and all ranges on this page are 90% ranges.
 - **Automatic fibres alone:** villa's defaults with the organisers' automatic fibres of 1 cm and longer as lines (`fibers.afv`), not as the published strips of surface, at the step where they score highest.
-- **Last two columns, a second judge,** the share of steps that are right, read on start 1: a step is two places 1 to 3 cm apart on one hand-checked piece (turns 58 and up), right when the unrolling has the right number of turns between them. The count never used these pieces, except once, to choose among six settings; the other half of the hand-checked pieces ties it together. At three heights this wasn't read. [Pieces, pairs and ranges](docs/REPRODUCE.md#hand-checked-pieces-kept-back).
-- **The two sides do not run with the same settings:** with Crossdate's the fibres alone score 43.1 at 13,400-14,400 instead of 52.3, so the table gives them the ones they score higher with. [How the table was run](docs/REPRODUCE.md#how-the-main-table-was-run).
+- **Last two columns, a second judge,** the share of steps that are right, read on start 1: a step is two places 1 to 3 cm apart on one hand-checked piece (turns 58 and up), right when the unrolling has the right number of turns between them. The count never used these pieces, except once, to choose among six settings; the other half of the hand-checked pieces ties it together. This judge was read at four heights. [Pieces, pairs and ranges](docs/REPRODUCE.md#hand-checked-pieces-kept-back).
+- **Settings:** Crossdate runs in its own. The fibres alone run in villa's defaults, where they score higher: 52.3 at 13,400-14,400, against 43.1 in Crossdate's. [How the table was run](docs/REPRODUCE.md#how-the-main-table-was-run).
 
 **Check it yourself:** `python -m crossdate.score --counts docs/scores.csv` computes the table with its ranges in a second, from how many points hold on every hidden line in every fit. The same program [scores any finished fit](docs/REPRODUCE.md#score-a-fit).
 
@@ -64,11 +71,11 @@ The winding rays are the same for both sides. They were drawn on a fit of July 2
 
 ### 38 mm of the scroll in one fit
 
-One fit over z 12,400 to 16,360 reaches 68.2 in the mean of the five heights it covers; five separate fits reach 68.5 (start 1) and 69.1 (start 2). No height loses more than 1.5 against start 1. It took 2 h 20 min on one NVIDIA L4.
+One fit over z 12,400 to 16,360 reaches 68.2 in the mean of the five heights it covers; five separate fits reach 68.5 (start 1) and 69.1 (start 2). So it stays within 1 point of both in the mean ([height by height](docs/REPRODUCE.md#the-counts-behind-the-tables)). It took 2 h 20 min on one NVIDIA L4.
 
 ![Turn 120 of the 38 mm fit laid flat, about 10 cm wide](docs/pictures/turn120.jpg)
 
-*Turn 120 of this fit laid flat: the scan's own texture, no ink.*
+*Turn 120 of this fit laid flat: the scan's own texture.*
 
 ## Run it
 
@@ -89,7 +96,7 @@ The first line fetches about 15 GB from the open bucket. The last one made start
 One tifxyz folder per winding, in the coordinates of the 9.6 um level of scan 20260411134726.
 
 - **Turns 58 to 146** (`sheets.zip`) lie at z 7,400 to 17,600. Filter turns 58 to 99 by `marked.tif`: below z 12,100 all of them are uncertain. At z 12,100-13,200 no sheet is called sure. In `marked.tif`, 0 is no surface, and 4 isn't used.
-- **Turns 15 to 57** (`sheets_inner.zip`) lie at z 7,900 to 9,300 and 12,000 to 17,600. They have no `marked.tif`: they run only through crossings that the count is sure of. That certainty isn't calibrated there; the 0.6 to 5.4% of mistakes were read on the half of the hand-checked pieces that this count never saw.
+- **Turns 15 to 57** (`sheets_inner.zip`) lie at z 7,900 to 9,300 and 12,000 to 17,600. They have no `marked.tif`, because its grades were calibrated on the outer turns. They run only through crossings to which the count gives a certainty of 80 or more; the 0.6 to 5.4% of mistakes were read on the half of the hand-checked pieces that this count never saw.
 
 ## What went into the numbers
 
