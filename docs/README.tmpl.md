@@ -21,7 +21,7 @@ A spiral fit sees papyrus everywhere but not which turn a sheet belongs to. Wher
 | **uncertain,** turns 58 to 146 | in [sheets.zip]({FILES_URL}/sheets.zip) | 1,938 | 29.7 to 45.4% at turns 58-99 below z 12,100; elsewhere, where tested, 9.9 to 35.9% ([in detail](docs/REPRODUCE.md#the-sheets-error-rates)) | 5, 6 |
 | **inner,** turns 15 to 57 | [sheets_inner.zip]({FILES_URL}/sheets_inner.zip) | 1,041 | 0.6 to 5.4%, depending on the height | no such file |
 
-`sheets.zip` holds all 4,260 cm2 from turn 58 up, the sure ones too. From `sheets_inner.zip` first delete turns 48 to 57 below z 14,100 (157 cm2, not counted in the table): they are partly one turn off.
+`sheets.zip` holds all 4,260 cm2 from turn 58 up, the sure ones too. Of `sheets_inner.zip`, turns 48 to 57 below z 14,100 (157 cm2, not counted in the table) are partly one turn off; this leaves them out: `python -m crossdate.release.keep sheets_inner.zip --without 48 57 14100 --out sheets_inner`.
 
 - **To annotate from today:**
   1. Unzip `sheets_sure.zip` into the segment folder of your volume package for scan 20260411134726.
