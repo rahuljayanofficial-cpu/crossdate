@@ -53,6 +53,15 @@ def test_keep_leaves_only_the_marks_asked_for_in_folders_that_open(sheets, tmp_p
     assert "1 folders" in (said := capsys.readouterr().out) and f"{5 * 6 * STEP * chord * 9.6e-4 ** 2:,.1f} cm2" in said
 
 
+def test_keep_leaves_out_turns_below_a_height_of_sheets_without_marks(sheets, tmp_path, capsys):
+    keep.main([str(packed(sheets, tmp_path / "s.zip")), "--without", "48", "57", "60", "--turns", "15", "57", "--out", str(tmp_path / "inner")])
+    d = tmp_path / "inner" / "w057"
+    assert sorted(f.name for f in d.iterdir()) == ["meta.json", "x.tif", "y.tif", "z.tif"] and check_tifxyz.problems(d) == []
+    z, was = tifffile.imread(d / "z.tif"), tifffile.imread(sheets / "w057" / "z.tif")
+    assert ((z >= 0) == (was >= 60)).all() and (z[z >= 0] == was[was >= 60]).all() and (was < 60).any()
+    assert "1 folders, turns 57 to 57" in capsys.readouterr().out
+
+
 def test_check_passes_over_files_and_names_a_wrong_folder(sheets, tmp_path):
     def check(*a):
         return subprocess.run([sys.executable, "-m", "crossdate.release.check_tifxyz", *map(str, a)], capture_output=True, text=True, cwd=Path(__file__).parents[1])
