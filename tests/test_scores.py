@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from crossdate import score
+from crossdate.release import sheet_tests
 
 REPO = Path(__file__).resolve().parents[1]
 SCORES = json.loads((REPO / "docs/results.json").read_text(encoding="utf-8"))["SCORES"][0]
@@ -88,7 +89,7 @@ def test_control_long_and_fast_as_the_pages_print_them():
     alone = [[float(v) for v in row("README.md", in_words(h))[1].split(", ")] for h in long]          # five fits of their own, as the main table prints them
     one, two = (sum(v[i] for v in alone) / 5 for i in (0, 1))
     assert f"reach {one:.1f} (start 1) and {two:.1f} (start 2)" in page
-    assert max(v[0] - round(long[h], 1) for h, v in zip(long, alone)) == pytest.approx(1.5)
+    assert max(one, two) - sum(long.values()) / 5 < 1 and "So it stays within 1 point of both in the mean" in page
     more = (REPO / "docs/REPRODUCE.md").read_text(encoding="utf-8")
     assert f"| **{sum(long.values()) / 5:.1f}** | **{one:.1f}, {two:.1f}** |" in more
     kind, total, fits = score.counts(REPO / "docs/scores.csv")["13400-14400"]          # both sides in Crossdate's settings
@@ -122,7 +123,25 @@ def test_the_top_of_the_page_says_what_the_table_says():
     span = lambda v: f"{min(v):.0f} to {max(v):.0f}"
     assert len(gain("arcs")) == 2 and "At the five heights the marks" in top
     assert f"gain {span(gain('marks'))} points, the arcs, at the two heights that have them, {span(gain('arcs'))}, single fibres {span(gain('fibres'))}." in top
-    assert f"over all points together the lead is {span([at[SIDES[1]]['all_points'] - at[SIDES[2]]['all_points'] for at in rest])}." in top
+    assert f"Over all points together, most of them on single fibres, Crossdate leads by {span([at[SIDES[1]]['all_points'] - at[SIDES[2]]['all_points'] for at in rest])}." in top
     control = [COUNTS[h]["control"]["gain"]["mean"][0] for h in ("8000-9000", "13400-14400")]
-    said = "still leads in the mean over the kinds, by {:.1f} points at 8,000-9,000 and by {:.1f} at 13,400-14,400, where the recipe was chosen; over all points together it does not"
+    said = "still leads in the mean over the kinds, by {:.1f} points at 8,000-9,000 and by {:.1f} at 13,400-14,400, where the recipe was chosen ([the control, by every way of counting](#the-control))."
     assert said.format(*control) in top
+
+
+def test_at_a_glance_says_what_the_table_says():
+    """the four bullets under the title, from the kept counts, the kept tests of the sheets and the section on the long fit"""
+    page = (REPO / "README.md").read_text(encoding="utf-8")
+    glance = page[page.index("**At a glance**"):page.index("A spiral fit sees papyrus everywhere")]
+    rest = [at for at in SCORES if at["heights"] not in CHOICE]
+    plus = lambda v: f"+{min(v):.0f} to +{max(v):.0f} points"
+    assert f"**{plus([at[SIDES[1]]['mean'] - at[SIDES[2]]['mean'] for at in rest])}** over the automatic fibres alone, in the mean over the kinds" in glance
+    ahead = [at[side]["kinds"][k]["share"] > v["share"] for at in SCORES for side in SIDES[:2] for k, v in at[SIDES[2]]["kinds"].items()]
+    assert all(ahead) and len(SCORES) == 7 and len(ahead) == 34 and "ahead at all seven heights, with both random starts, on every kind of point" in glance
+    assert f"**{plus([at[SIDES[1]]['kinds']['marks']['share'] - at[SIDES[2]]['kinds']['marks']['share'] for at in rest])} on the marks,**" in glance
+    _, wrong, *_ = sheet_tests.read(REPO / "docs/sheet_tests.csv")["pieces out", "all others", "100 up", "mark"]
+    assert f"wrong in only {wrong:.1f}% of the tests" in glance and "1,116 cm2" in glance and "| 1,116 | 3.1%" in page
+    long = {h: r["long"]["mean"][0] for h, r in COUNTS.items() if "long" in r}
+    single = [[float(v) for v in row("README.md", in_words(h))[1].split(", ")] for h in long]
+    assert all(abs(sum(v[i] for v in single) - sum(long.values())) / 5 < 1 for i in (0, 1)) and "within 1 point of five separate fits in the mean" in glance
+    assert "in 2 h 20 min on one graphics card" in glance and "It took 2 h 20 min on one NVIDIA L4." in page
